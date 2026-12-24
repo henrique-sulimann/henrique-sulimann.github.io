@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Henrique Sulimann</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Henrique Sulimann, DevOps Engineer Specialist at The PAC Group. Cloud platforms on Google Cloud with Kubernetes, Terraform and Argo CD.">
+<meta property="og:title" content="Henrique Sulimann">
+<meta property="og:description" content="I build the cloud platform other engineers ship on.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://henrique-sulimann.github.io/">
+<meta property="og:image" content="https://henrique-sulimann.github.io/assets/avatar.jpg">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="band blue">
+  <nav aria-label="Page">
+    <a href="#platform">Platform</a>
+    <a href="#projects">Projects</a>
+    <a href="#activity">Activity</a>
+    <a href="#toolbox">Toolbox</a>
+  </nav>
+
+  <div class="hero">
+    <div class="who">
+      <img src="assets/avatar.jpg" alt="" width="88" height="88">
+      <h1>Henrique Sulimann</h1>
+      <p class="role">DevOps Engineer Specialist at The PAC Group</p>
+      <p class="lead">I build the cloud platform other engineers ship on.</p>
+      <p class="links">
+        <a class="button" href="https://github.com/henrique-sulimann">GitHub</a>
+        <a class="button" href="https://www.linkedin.com/in/henrique-xavier-sulimann-60200617a/">LinkedIn</a>
+      </p>
+      <p class="place">Rio Grande do Sul, Brazil</p>
+    </div>
+    <svg id="map" viewBox="-228 0 672 412" role="img" aria-label="Map of the platform. A repository feeds GitHub Actions and Atlantis. GitHub Actions feeds Argo CD and the CDN. Argo CD delivers to GKE and to data services. Atlantis builds the landing zone."></svg>
+  </div>
+
+  <section class="follow" aria-labelledby="follow">
+    <div class="pick">
+      <h2 id="follow">Follow a change to Google Cloud</h2>
+      <div class="routes" role="group" aria-labelledby="follow">
+        <button type="button" data-route="service" aria-pressed="true">Service</button>
+        <button type="button" data-route="infra" aria-pressed="false">App infrastructure</button>
+        <button type="button" data-route="frontend" aria-pressed="false">Frontend</button>
+        <button type="button" data-route="foundation" aria-pressed="false">Foundation</button>
+      </div>
+    </div>
+    <ol data-steps="service">
+      <li><b>Repository</b> A push. The code and its Helm values live side by side.</li>
+      <li><b>GitHub Actions</b> Custom actions build the service and start the release.</li>
+      <li><b>Argo CD</b> Syncs the Helm release from Git to the cluster.</li>
+      <li><b>GKE</b> The microservice is running on Kubernetes.</li>
+    </ol>
+    <ol data-steps="infra">
+      <li><b>Repository</b> A few lines of YAML, in the same repository as the app.</li>
+      <li><b>GitHub Actions</b> The same pipeline that ships the code.</li>
+      <li><b>Argo CD</b> Syncs the resources, and Config Connector takes them from there.</li>
+      <li><b>Data services</b> The database, Redis or queue exists on Google Cloud.</li>
+    </ol>
+    <ol data-steps="frontend">
+      <li><b>Repository</b> A push to a single-page app.</li>
+      <li><b>GitHub Actions</b> Builds the bundle and uploads it to Cloud Storage.</li>
+      <li><b>Cloud CDN</b> A load balancer and the CDN serve it from the bucket.</li>
+    </ol>
+    <ol data-steps="foundation">
+      <li><b>Repository</b> A pull request on the Terraform monorepo.</li>
+      <li><b>Atlantis</b> Plans and applies it from the pull request itself.</li>
+      <li><b>Landing zone</b> Projects, VPC, DNS and GKE, ready for everything else.</li>
+    </ol>
+  </section>
+</header>
+
+<main id="main">
+  <section class="band" id="platform" aria-labelledby="platform-title">
+    <h2 id="platform-title">What I do at The PAC Group</h2>
+    <p class="intro">I architect the company's platform on Google Cloud, from the network underneath to the pipeline on top. I like infrastructure that is efficient, scalable and secure, and I like it written as code.</p>
+    <dl class="work">
+      <div><dt>Cloud</dt><dd>A hub-and-spoke architecture on Google Cloud, with microservices on GKE and frontends served from Cloud Storage through a load balancer and CDN.</dd></div>
+      <div><dt>Infrastructure as code</dt><dd>A Terraform monorepo with its own modules, applied by Atlantis from the pull request.</dd></div>
+      <div><dt>Delivery</dt><dd>Helm charts, Argo CD and custom GitHub Actions. An app's databases, Redis and queues ship from the same repository and pipeline as its code.</dd></div>
+      <div><dt>Observability</dt><dd>Dashboards, alerts, metrics and traces with OpenTelemetry and Google Cloud, plus Sentry on the frontends.</dd></div>
+    </dl>
+  </section>
+
+  <section class="band tint" id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Code I have published</h2>
+    <ul class="projects">
+      <li>
+        <span class="year">2026</span>
+        <div>
+          <h3><a href="https://github.com/henrique-sulimann/henrique-sulimann">A GitHub profile that draws itself</a></h3>
+          <p>Every image on my profile comes from a small Go program that uses only the standard library. GitHub Actions redraws them each day, with no widgets and no stored token.</p>
+        </div>
+        <span class="tech">Go, SVG, GitHub Actions</span>
+      </li>
+      <li>
+        <span class="year">2025</span>
+        <div>
+          <h3><a href="https://github.com/henrique-sulimann/crossplane-aws-frontend-composition">A static frontend from one YAML resource</a></h3>
+          <p>A Crossplane function that turns a single Kubernetes object into up to 12 AWS resources: a private, encrypted S3 bucket, a CloudFront distribution in front of it, and the policies between them.</p>
+        </div>
+        <span class="tech">Go, Crossplane, AWS</span>
+      </li>
+      <li>
+        <span class="year">2023</span>
+        <div>
+          <h3><a href="https://github.com/henrique-sulimann/golang-restapi-clean-architecture">A REST API with clean architecture</a></h3>
+          <p>A Go service that keeps its use cases apart from HTTP and the database, with a Helm chart that brings up the API, MongoDB and Redis together.</p>
+        </div>
+        <span class="tech">Go, MongoDB, Helm</span>
+      </li>
+      <li>
+        <span class="year">2022</span>
+        <div>
+          <h3><a href="https://github.com/henrique-sulimann/zipkin-chart-helm">Zipkin on Kubernetes</a></h3>
+          <p>A Helm chart for distributed tracing: collector, storage, UI and the job that maps dependencies. It is published in <a href="https://github.com/henrique-sulimann/helm-repository">my own Helm repository</a>, hosted on GitHub Pages.</p>
+        </div>
+        <span class="tech">Helm, Kubernetes, Zipkin</span>
+      </li>
+    </ul>
+    <p><a href="https://github.com/henrique-sulimann?tab=repositories">All public repositories</a></p>
+  </section>
+
+  <section class="band" id="activity" aria-labelledby="activity-title">
+    <div id="year" hidden>
+    <div class="city">
+      <div class="total">
+        <h2 id="activity-title">A year of contributions</h2>
+        <p id="total">contributions in the last 12 months. Each block is one day, and its height is that day's count.</p>
+      </div>
+      <div class="plot">
+        <svg id="skyline" role="img" aria-label="Contributions per day over the last 12 months"></svg>
+        <p id="tip" role="status" hidden></p>
+      </div>
+      <dl class="figures" id="figures"></dl>
+    </div>
+    <details>
+      <summary>Contributions by month</summary>
+      <table id="months">
+        <thead><tr><th scope="col">Month</th><th scope="col">Contributions</th><th scope="col">Active days</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+    </div>
+    <noscript><h2>A year of contributions</h2><p>The chart needs JavaScript. The same numbers are on <a href="https://github.com/henrique-sulimann">my GitHub profile</a>.</p></noscript>
+  </section>
+
+  <section class="band tint" id="toolbox" aria-labelledby="toolbox-title">
+    <h2 id="toolbox-title">Toolbox</h2>
+    <table class="tools">
+      <thead><tr><td></td><th scope="col">Day to day</th><th scope="col">Also worked with</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Cloud</th><td>Google Cloud</td><td>AWS, Azure</td></tr>
+        <tr><th scope="row">Containers</th><td>Kubernetes, GKE, Helm, Argo CD, Docker</td><td>Kustomize</td></tr>
+        <tr><th scope="row">Infrastructure as code</th><td>Terraform, Atlantis, Config Connector</td><td>Ansible, SaltStack</td></tr>
+        <tr><th scope="row">CI/CD</th><td>GitHub Actions</td><td>GitLab CI, Azure DevOps</td></tr>
+        <tr><th scope="row">Observability</th><td>OpenTelemetry, Google Cloud Observability, Sentry</td><td>Prometheus, Grafana, Datadog, New Relic, ELK, Zabbix</td></tr>
+        <tr><th scope="row">Languages</th><td>Go, Python, TypeScript, Shell</td><td>PowerShell</td></tr>
+        <tr><th scope="row">Data and messaging</th><td>PostgreSQL, Redis, Pub/Sub</td><td>MySQL, MongoDB, DynamoDB, Kafka, RabbitMQ, SQS, SNS</td></tr>
+        <tr><th scope="row">Platform services</th><td>Cloud DNS, Secret Manager</td><td>Vault, Consul, AWS Lambda, Cloud Run</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="band blue">
+  <h2>Building a platform too?</h2>
+  <p>I am always happy to compare notes on Kubernetes, Terraform and delivery.</p>
+  <p class="links"><a class="button" href="https://www.linkedin.com/in/henrique-xavier-sulimann-60200617a/">Message me on LinkedIn</a></p>
+  <p class="small">Plain HTML, CSS and JavaScript. No trackers and no third-party requests. <a href="https://github.com/henrique-sulimann/henrique-sulimann.github.io">See the code</a>.</p>
+</footer>
+</body>
+</html>
